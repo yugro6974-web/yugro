@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>유그로 클래스 | 영상 20개로 구독자 10만</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0B0B0C;
+    --bg-soft: #131315;
+    --surface: #18191C;
+    --surface-2: #202126;
+    --line: #2A2B30;
+    --text: #F2F1EC;
+    --text-dim: #9A9AA0;
+    --text-faint: #616167;
+    --accent: #FF3B30;
+    --accent-soft: #3A1613;
+    --mark: #D6FF3F;
+    --mark-dim: #2C300F;
+    --accent2: #4EA1FF;
+    --accent2-dim: #16273D;
+    --radius: 16px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg); color:var(--text);
+    font-family:'Noto Sans KR',sans-serif;
+    line-height:1.65; -webkit-font-smoothing:antialiased; padding-bottom:64px;
+  }
+  h1,h2,h3{font-weight:900; letter-spacing:-0.03em; line-height:1.15;}
+  .mono{font-family:'Space Grotesk',sans-serif;}
+  a{color:inherit; text-decoration:none;}
+  .wrap{max-width:1080px; margin:0 auto; padding:0 24px;}
+  ::selection{background:var(--mark); color:#0B0B0C;}
+  :focus-visible{outline:2px solid var(--mark); outline-offset:3px;}
+
+  /* ---------- NAV ---------- */
+  header{position:sticky; top:0; z-index:200; background:rgba(11,11,12,0.85); backdrop-filter:blur(10px); border-bottom:1px solid var(--line);}
+  nav.wrap{display:flex; align-items:center; justify-content:space-between; height:72px;}
+  .logo{font-weight:900; font-size:20px; display:flex; align-items:center; gap:8px;}
+  .logo span{color:var(--accent);}
+  .nav-links{display:flex; gap:30px; font-size:14.5px; color:var(--text-dim); font-weight:500;}
+  .nav-links a:hover{color:var(--text);}
+  .nav-cta{background:var(--mark); color:#0B0B0C; font-weight:700; font-size:14px; padding:11px 22px; border-radius:100px; transition:transform .15s ease;}
+  .nav-cta:hover{transform:scale(1.04);}
+
+  /* ---------- HERO ---------- */
+  .hero{padding:80px 0 56px;}
+  .eyebrow{display:inline-flex; align-items:center; gap:8px; font-size:13px; font-weight:700; color:var(--mark); background:var(--mark-dim); padding:8px 16px; border-radius:100px; margin-bottom:26px;}
+  .hero h1{font-size:clamp(36px,6vw,64px); margin-bottom:22px; max-width:820px;}
+  .hero h1 .accent{color:var(--accent);}
+  .hero p.lead{font-size:17px; color:var(--text-dim); max-width:520px; margin-bottom:36px;}
+  .hero-cta-row{display:flex; gap:14px; flex-wrap:wrap; margin-bottom:14px;}
+  .btn-primary{background:var(--accent); color:#fff; font-weight:700; padding:16px 30px; border-radius:100px; font-size:15.5px; display:inline-block; transition:transform .15s ease, box-shadow .15s ease;}
+  .btn-primary:hover{transform:translateY(-2px); box-shadow:0 8px 24px rgba(255,59,48,0.3);}
+  .btn-outline-cta{
+    background:rgba(214,255,63,0.04); color:var(--text); font-weight:700; padding:15px 30px;
+    border-radius:100px; font-size:15.5px; display:inline-block; border:1.5px solid rgba(214,255,63,0.35);
+    box-shadow:0 0 0 0 rgba(214,255,63,0); transition:box-shadow .2s ease, border-color .2s ease, transform .15s ease;
+  }
+  .btn-outline-cta:hover{border-color:var(--mark); box-shadow:0 0 24px rgba(214,255,63,0.18); transform:translateY(-2px);}
+  .channel-link{display:inline-block; font-size:12.5px; color:var(--text-faint); margin:0 0 44px; text-decoration:underline; text-underline-offset:3px;}
+  .channel-link:hover{color:var(--text-dim);}
+
+  /* video strip (signature) */
+  .video-strip{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:20px 24px; display:flex; align-items:center; gap:20px;}
+  .vs-time{font-size:13px; color:var(--text-faint); min-width:38px;}
+  .vs-track{flex:1; height:5px; background:var(--surface-2); border-radius:4px; position:relative; overflow:visible;}
+  .vs-fill{position:absolute; left:0; top:0; height:100%; width:0%; background:var(--accent); border-radius:4px; transition:width 2s cubic-bezier(.4,0,.2,1);}
+  .vs-head{position:absolute; top:50%; left:0%; width:13px; height:13px; background:var(--mark); border-radius:50%; transform:translate(-50%,-50%); transition:left 2s cubic-bezier(.4,0,.2,1); box-shadow:0 0 0 4px rgba(214,255,63,0.15);}
+  .vs-label{font-size:13.5px; color:var(--text-dim); white-space:nowrap;}
+  .vs-cta{background:var(--mark); color:#0B0B0C; font-size:13.5px; font-weight:700; padding:10px 18px; border-radius:100px; white-space:nowrap; transition:transform .15s ease;}
+  .vs-cta:hover{transform:scale(1.04);}
+
+  /* ---------- TRUST ROW ---------- */
+  .trust{border-top:1px solid var(--line); border-bottom:1px solid var(--line); background:var(--bg-soft);}
+  .trust-row{display:flex; justify-content:space-between; padding:40px 0; flex-wrap:wrap; gap:24px;}
+  .trust-item{flex:1; min-width:140px; text-align:center; border-left:1px solid var(--line); padding:0 12px;}
+  .trust-item:first-child{border-left:none;}
+  .trust-item b{display:block; font-size:30px; font-weight:900;}
+  .trust-item span{font-size:13px; color:var(--text-dim);}
+
+  /* ---------- shared section ---------- */
+  section{padding:88px 0;}
+  .section-head{max-width:600px; margin-bottom:48px;}
+  .kicker{font-size:13px; font-weight:700; color:var(--accent); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:14px; display:block;}
+  .section-head h2{font-size:clamp(26px,3.6vw,38px);}
+  .section-head p{color:var(--text-dim); margin-top:14px; font-size:15.5px;}
+
+  /* ---------- INSTRUCTOR (텍스트 전용, 이미지 블록 없음) ---------- */
+  .instructor-body{max-width:720px;}
+  .instructor-body h3{font-size:clamp(22px,2.8vw,30px); margin-bottom:18px;}
+  .instructor-body p{color:var(--text-dim); margin-bottom:14px; font-size:15.5px;}
+  .badge-row{display:flex; gap:10px; flex-wrap:wrap; margin-top:22px;}
+  .badge{font-size:13px; color:var(--text); border:1px solid var(--line); background:var(--surface); padding:9px 15px; border-radius:100px; font-weight:600;}
+
+  /* ---------- CURRICULUM ---------- */
+  .cat-tabs{display:flex; gap:10px; margin-bottom:36px; flex-wrap:wrap;}
+  .cat-tab{
+    font-size:14px; font-weight:700; padding:10px 20px; border-radius:100px; border:1px solid var(--line);
+    color:var(--text-dim); background:none; cursor:pointer; font-family:inherit; transition:all .18s ease;
+  }
+  .cat-tab:hover{border-color:var(--text-faint); color:var(--text);}
+  .cat-tab.active{background:var(--mark); border-color:var(--mark); color:#0B0B0C;}
+
+  .lesson-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px;}
+  .lesson-card{
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:24px;
+    transition:border-color .2s ease, transform .2s ease, box-shadow .2s ease;
+  }
+  .lesson-card.hide{display:none;}
+  .lesson-card[data-cat="cat1"]:hover{border-color:var(--mark); box-shadow:0 0 24px rgba(214,255,63,0.08);}
+  .lesson-card[data-cat="cat2"]:hover{border-color:var(--accent); box-shadow:0 0 24px rgba(255,59,48,0.1);}
+  .lesson-card[data-cat="cat3"]:hover{border-color:var(--accent2); box-shadow:0 0 24px rgba(78,161,255,0.12);}
+  .lesson-card{transform:translateY(0);}
+  .lesson-card:hover{transform:translateY(-3px);}
+
+  .lc-top{display:flex; align-items:center; justify-content:space-between; margin-bottom:16px;}
+  .lc-num{font-family:'Space Grotesk',sans-serif; font-size:12px; font-weight:700; padding:4px 10px; border-radius:6px;}
+  [data-cat="cat1"] .lc-num{background:var(--mark-dim); color:var(--mark);}
+  [data-cat="cat2"] .lc-num{background:var(--accent-soft); color:var(--accent);}
+  [data-cat="cat3"] .lc-num{background:var(--accent2-dim); color:var(--accent2);}
+  .lc-cat{font-size:11px; color:var(--text-faint); font-weight:600;}
+  .lc-icon{
+    width:38px; height:38px; border-radius:10px; display:flex; align-items:center; justify-content:center;
+    font-size:14px; margin-bottom:14px;
+  }
+  [data-cat="cat1"] .lc-icon{background:var(--mark-dim); color:var(--mark);}
+  [data-cat="cat2"] .lc-icon{background:var(--accent-soft); color:var(--accent);}
+  [data-cat="cat3"] .lc-icon{background:var(--accent2-dim); color:var(--accent2);}
+  .lesson-card h4{font-size:18px; font-weight:700; margin-bottom:8px;}
+  .lesson-card p{font-size:13.5px; color:var(--text-dim); line-height:1.6;}
+
+  /* ---------- PROOF (인증) ---------- */
+  .proof-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px;}
+  .proof-card{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:32px 24px; text-align:center;}
+  .proof-label{font-size:13px; color:var(--text-dim); display:block; margin-bottom:12px;}
+  .proof-value{font-family:'Space Grotesk',sans-serif; font-size:clamp(28px,3.6vw,36px); font-weight:700; color:var(--text);}
+  .proof-value.mark{color:var(--mark);}
+  .proof-img{max-width:100%; border-radius:10px; background:#fff; padding:10px; display:block; margin:0 auto;}
+  .proof-note{font-size:12.5px; color:var(--text-faint); margin-top:18px; text-align:center;}
+
+  /* ---------- WHO ---------- */
+  .who-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:18px;}
+  .who-card{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:26px 22px; transition:border-color .2s ease, transform .2s ease;}
+  .who-card:hover{border-color:var(--accent); transform:translateY(-3px);}
+  .who-card .num{font-size:13px; color:var(--mark); font-weight:700; margin-bottom:12px; display:block;}
+  .who-card h4{font-size:17px; margin-bottom:8px; font-weight:700;}
+  .who-card p{font-size:14px; color:var(--text-dim);}
+
+  /* ---------- PRICING ---------- */
+  .pricing-card{background:var(--surface); border:1.5px solid var(--line); border-radius:20px; padding:46px; max-width:500px; margin:0 auto; position:relative; overflow:hidden;}
+  .pricing-card::before{content:""; position:absolute; top:-60%; right:-30%; width:300px; height:300px; background:var(--accent); opacity:0.12; border-radius:50%; filter:blur(50px);}
+  .price-tag{font-size:13px; color:var(--mark); font-weight:700; margin-bottom:10px; display:block;}
+  .price-original{font-size:16px; color:var(--text-faint); text-decoration:line-through; margin-bottom:6px;}
+  .price-row{display:flex; align-items:baseline; gap:10px;}
+  .price-discount{font-size:20px; font-weight:800; color:var(--accent);}
+  .price-amount{font-size:52px; font-weight:900; margin-bottom:6px;}
+  .price-amount span{font-size:18px; color:var(--text-dim); font-weight:600;}
+  .price-sub{color:var(--text-dim); font-size:14px; margin-bottom:30px;}
+  .price-list{list-style:none; margin-bottom:34px;}
+  .price-list li{display:flex; gap:12px; padding:12px 0; border-top:1px solid var(--line); font-size:14.5px; color:var(--text-dim);}
+  .price-list li:first-child{border-top:none;}
+  .price-list li::before{content:"✓"; color:var(--mark); font-weight:700;}
+  .price-cta{display:block; text-align:center; background:var(--accent); color:#fff; font-weight:700; padding:17px; border-radius:100px; font-size:15.5px; transition:transform .15s ease;}
+  .price-cta:hover{transform:translateY(-2px);}
+
+  /* ---------- FAQ ---------- */
+  .faq-item{border-top:1px solid var(--line); padding:22px 0;}
+  .faq-item:last-child{border-bottom:1px solid var(--line);}
+  .faq-q{display:flex; justify-content:space-between; align-items:center; cursor:pointer; gap:20px;}
+  .faq-q h4{font-size:16px; font-weight:700;}
+  .faq-q .plus{font-size:20px; color:var(--text-dim); transition:transform .25s ease;}
+  .faq-item.open .plus{transform:rotate(45deg); color:var(--mark);}
+  .faq-a{max-height:0; overflow:hidden; transition:max-height .3s ease;}
+  .faq-item.open .faq-a{max-height:200px;}
+  .faq-a p{color:var(--text-dim); font-size:14.5px; padding-top:14px; max-width:640px;}
+
+  /* ---------- FINAL ---------- */
+  .final-cta{text-align:center; background:var(--surface); border:1px solid var(--line); border-radius:24px; padding:64px 32px; margin:0 24px;}
+  .final-cta h2{font-size:clamp(28px,4.4vw,44px); margin-bottom:16px;}
+  .final-cta p{color:var(--text-dim); margin-bottom:32px; font-size:15.5px;}
+
+  /* ---------- FOOTER ---------- */
+  footer{padding:48px 24px 24px;}
+  .footer-nav{display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:24px; padding-bottom:28px; border-bottom:1px solid var(--line); max-width:1080px; margin:0 auto;}
+  .footer-logo{font-weight:900; font-size:18px;}
+  .footer-links{display:flex; gap:18px; font-size:13.5px; color:var(--text-dim); flex-wrap:wrap;}
+  .footer-links a:hover{color:var(--text);}
+  .footer-meta{max-width:1080px; margin:20px auto 0; font-size:12.5px; color:var(--text-faint); line-height:1.9;}
+
+  /* ---------- STICKY BAR ---------- */
+  .sticky-bar{position:fixed; bottom:16px; left:50%; transform:translateX(-50%); width:min(560px, calc(100% - 32px)); background:var(--surface); border:1px solid var(--line); color:var(--text); border-radius:100px; padding:10px 10px 10px 20px; display:flex; align-items:center; gap:14px; z-index:300; box-shadow:0 10px 30px rgba(0,0,0,0.35);}
+  .sticky-time{font-size:12.5px; color:var(--text-faint); min-width:34px;}
+  .sticky-track{flex:1; height:4px; background:var(--surface-2); border-radius:4px; position:relative;}
+  .sticky-fill{position:absolute; left:0; top:0; height:100%; width:0%; background:var(--accent); border-radius:4px; transition:width 2s cubic-bezier(.4,0,.2,1);}
+  .sticky-cta{background:var(--mark); color:#0B0B0C; font-size:13px; font-weight:700; padding:11px 18px; border-radius:100px; white-space:nowrap;}
+
+  /* ---------- PURCHASE MODAL ---------- */
+  .price-cta{cursor:pointer; font-family:inherit; border:none; width:100%;}
+  .modal-overlay{
+    position:fixed; inset:0; background:rgba(11,11,12,0.72); backdrop-filter:blur(4px);
+    display:none; align-items:center; justify-content:center; z-index:500; padding:20px;
+  }
+  .modal-overlay.open{display:flex;}
+  .modal{
+    background:var(--surface); border:1px solid var(--line); border-radius:20px;
+    padding:36px; max-width:440px; width:100%; position:relative; max-height:90vh; overflow-y:auto;
+  }
+  .modal-close{
+    position:absolute; top:18px; right:18px; background:none; border:none; color:var(--text-dim);
+    font-size:18px; cursor:pointer; width:32px; height:32px; border-radius:50%; transition:background .15s ease;
+  }
+  .modal-close:hover{background:var(--surface-2); color:var(--text);}
+  .modal h3{font-size:22px; margin:10px 0 20px;}
+  .account-box{background:var(--bg); border:1px solid var(--line); border-radius:14px; padding:18px 20px; margin-bottom:18px;}
+  .account-row{display:flex; align-items:center; justify-content:space-between; padding:9px 0; font-size:14.5px; border-top:1px solid var(--line);}
+  .account-row:first-child{border-top:none;}
+  .account-row span{color:var(--text-dim);}
+  .account-row b{font-weight:700; font-family:'Space Grotesk',sans-serif;}
+  .copy-btn{background:var(--surface-2); color:var(--text); border:1px solid var(--line); font-size:12px; font-weight:600; padding:6px 12px; border-radius:100px; cursor:pointer; margin-left:10px; transition:background .15s ease;}
+  .copy-btn:hover{background:var(--line);}
+  .copy-btn.copied{background:var(--mark); color:#0B0B0C; border-color:var(--mark);}
+  .modal-note{font-size:13.5px; color:var(--text-dim); margin-bottom:22px; line-height:1.7;}
+  .modal form{display:flex; flex-direction:column; gap:12px;}
+  .modal input{
+    background:var(--bg); border:1px solid var(--line); border-radius:10px; padding:13px 14px;
+    color:var(--text); font-family:'Noto Sans KR',sans-serif; font-size:14.5px;
+  }
+  .modal input:focus{outline:2px solid var(--mark); outline-offset:2px; border-color:transparent;}
+  .modal input::placeholder{color:var(--text-faint);}
+  .modal-submit{background:var(--accent); color:#fff; font-weight:700; padding:15px; border-radius:100px; border:none; font-size:15px; cursor:pointer; font-family:inherit; transition:transform .15s ease;}
+  .modal-submit:hover{transform:translateY(-1px);}
+  .modal-success{display:none; text-align:center; padding:12px 0 4px;}
+  .modal-success.show{display:block;}
+  .modal-success .check{width:44px; height:44px; border-radius:50%; background:var(--mark-dim); color:var(--mark); display:flex; align-items:center; justify-content:center; font-size:22px; margin:0 auto 16px;}
+  .modal-success p{font-size:14px; color:var(--text-dim); line-height:1.7;}
+
+  /* ---------- reveal ---------- */
+  .reveal{opacity:0; transform:translateY(16px); transition:opacity .6s ease, transform .6s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+
+  @media (max-width:860px){
+    .who-grid{grid-template-columns:1fr;}
+    .lesson-grid{grid-template-columns:1fr;}
+    .proof-grid{grid-template-columns:1fr;}
+    .nav-links{display:none;}
+    .trust-item{border-left:none; flex:1 1 45%;}
+    .lesson{padding-left:24px;}
+    .video-strip{flex-wrap:wrap;}
+    .pricing-card{padding:30px 22px;}
+    body{padding-bottom:92px;}
+  }
+  @media (prefers-reduced-motion: reduce){ *{transition:none !important; scroll-behavior:auto !important;} }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <div class="logo">유그로<span>·클래스</span></div>
+    <div class="nav-links">
+      <a href="#home">홈</a>
+      <a href="#curriculum">강의 목록</a>
+      <a href="#faq">자주 묻는 질문</a>
+    </div>
+    <a class="nav-cta" href="#pricing">구매하기</a>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <div class="wrap">
+    <span class="eyebrow">영상 20개로 구독자 10만</span>
+    <h1 class="reveal in">16살, 구독자 10만.<br><span class="accent">모든 비법</span>을 공개합니다.</h1>
+    <div class="hero-cta-row">
+      <a class="btn-outline-cta" href="#pricing">지금 시작하기</a>
+    </div>
+    <a class="channel-link reveal" href="https://www.youtube.com/@%EC%9C%A0%EA%B7%B8%EB%A1%9C" target="_blank" rel="noopener">▶ 유튜브 채널 @유그로</a>
+
+    <div class="video-strip reveal">
+      <span class="vs-time mono">0:00</span>
+      <div class="vs-track">
+        <div class="vs-fill" id="vsFill"></div>
+        <div class="vs-head" id="vsHead"></div>
+      </div>
+      <span class="vs-label mono">영상 20개 성장 그래프</span>
+      <a class="vs-cta" href="#curriculum">바로 시작하기</a>
+    </div>
+  </div>
+</section>
+
+<div class="trust">
+  <div class="wrap trust-row reveal">
+    <div class="trust-item"><b>100,000+</b><span>구독자</span></div>
+    <div class="trust-item"><b>20개</b><span>업로드 영상 수</span></div>
+    <div class="trust-item"><b>16세</b><span>나이</span></div>
+    <div class="trust-item"><b>15강</b><span>전체 커리큘럼</span></div>
+  </div>
+</div>
+
+<section id="instructor">
+  <div class="wrap">
+    <div class="instructor-body reveal">
+      <span class="kicker">강사 소개</span>
+      <h3>16살 유그로가 1번째부터 20번째 영상까지<br>실제로 채널을 키워낸 기획·대본·편집의 모든 과정.</h3>
+      <div class="badge-row">
+        <span class="badge">구독자 100,000+</span>
+        <span class="badge">업로드 20회</span>
+        <span class="badge">나이 16세</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="proof">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="kicker">인증</span>
+      <h2>말로만 하지 않고,<br>스크린샷으로 증명합니다.</h2>
+      <p>실제 유튜브 스튜디오 데이터 기준이에요.</p>
+    </div>
+    <div class="proof-grid reveal">
+      <div class="proof-card">
+        <span class="proof-label">구독 인증</span>
+        <img class="proof-img" src="data:image/png;base64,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" alt="구독자 +8.1만 인증 스크린샷">
+      </div>
+      <div class="proof-card">
+        <span class="proof-label">구독 인증</span>
+        <img class="proof-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAANYAAABpCAYAAABGf92OAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAjISURBVHhe7dx/TNT3Hcfx11pqkczDySZz7RlIhFVgoS3MVdGm3NalFP84qlHWxh7t0qtLxJAodbHeWr2yrCGmFFhiLzMVl+npdJyJlq42x2JyNnHH2stOY4VFs2+tPUyJXla4Kfvx/cIHOOSOO07eSOPrkXwin+/3e6d/+OT7/X7uC98Ih8P/AxFNq3vUn0Q0jRgWkQCGRSSAYREJYFhEAhgWkQCGRSSAYREJYFhEAhgWkQCGRSSAYREJYFhEAhgWkQCGRSSAYREJYFhEAvgTxDPt5gCuf3VDTSbKmJeJ++5Vk2sBeNr9+FJNb5X7xM9hyVWTuL7AiV2/hlbZjI0lahOJY1gzLXAQjj+eU5NoN9AfzoDll6+h8ntq0+cnsPM355D/7ErkqE3RsvKXI3+B8VUAB3ccwcR3LcDaN8rxGcOacQxr1ujCns3HYZ4QlobVzRsxeRM3MXCtX08TCH3QhNar5XA+V6zP5iBj/nV8wLBmHO+xZov/xLs87MbhHQ44YoyDAXUI7sPc+ZnI1Idprj79r57U0HyuvofuBIY1W4T6EEIW5n1LzQ3ZP0Xdrl9h+9at2LqhGGnhNBRv0L825vqwFqjjRg3gwiX9jizUq99ZjXf51F7sfdeDwDW1gUTxUnAGXf/YgyOfxFmKuHYJgYtA7iM5yH14LcrROf7Y/hDOffolsr5fgOwMtU2XpR9rfSRzePKvU2jdcQLa/YPIXfeGfulnnL6GFy/O5f8MK3My8GBxMczGZhLFsGbQgBbAJ5f71Ux3LYD33ruMB55+GsXz1TZdxgMPIx8Xxh8bh3Fs8VApA+hyvY4DWIftSz/CzuNpsDn0e7NvclXwTmBYd9LQ4oQfpdELFtEuerH3L/ppLI7R5fabX+DU797CkUu5KqbhyNr+8V1UbrRi8PdvMawZxnus2SzzQRQsLYgxMtD3cQAX+tRx94TR+1Uu1tYbURkb5qLE/jo2VT6GgsW87rsTGNZstiAfyx9bHmPkY546ZMi9+Vi7dSMe/7aaD5mL/MeXwzzyYTPNKIZFJID3WEQCeMYiEsCwiAQwLCIBDItIAMMiEsCwiAQwLCIBDItIAMMiEsCwKL6TtTCbzcPjSRc0tZkSY1h3hQjCvSGEkhjhxD8CRkngs4IzIRJG91+96Dzlw997ehFOW4jFhYUo/0kFVhRlI10dljL1/j7NhB8/Y4F5wht6UWu2waNmk8l79TS8G83DE+OM9aJ61UMOnD5ph9pDCfCMJSzS40F9RSEsz9bCuccNz4deeN93Y99uB2wVpVj5fDN8VyLq6CkYjCDU1QHXqzasWDr8/o6mTvyTZ5xZgWFJuuKFY0Mt3D1qHkOosxHVL7ngH/mhxQTCPT64d9ei6kd5KLXa4dzvhTaodiYlD5s9fvi7xkbLarWLpg3DSkWvH+49zWhu0kerC55AWO2IMhiGz7UD7s/U3JBTAfuuFjTWWZGXprYZAi1o6UxiaaDPC+f6atQ3eeDvVdtSkJmVjeyFY8N0v9pB04ZhpSBy5TRcDY1o3K2PN51wB0KYcDHX54fnRFQsi6rRdtgFxwtWVG9pgecPdv3cMSIC/+kgQlM688ywS+1wbqtHvTEOBNVGiodhCYn09qDniprozJVWlC5SE51pSRlKhn499LDw1eu4kUxYc4D0JRbUbGuBu6MdjmVqu7RIEB0H3HAb48xtnC7vEgxLSlYh1hvf3bcYw4FXVv8AJrXLEAn3Qou6gsw2L0Rm9OVhLKYVcPy5G92dbXBusqJsSTbmJHoN3REMS0j6ojJUb9qMzXXGsMNaEpWVfv8VPOqCb/QMZUbFU6UwJYokLR0m020vzqfGWG7XNGjGaLKojRQPw0pEj8DfakeVtWps1L2DbrXb4Nv98rj91Vv2ITjJsnfoo7fxSmvUOyyrwfro8ER1w7lKPU2hhu2o2kXThmElNICr533jlqeDPbesAvZ1Ixi133dGw/U4H01FetxwbHJFhVmE+m3VKIr6tdH09ccnLxIZDKGjzgL7sRhL6vHk2OE+5kBZ1OLEkF4vnM/Z4Dqv5rqiLe04tCmJy8BYIhr22fT7rtNqvqgG7vedE/9ehBA8/reknvUzPVSu37upy00+eZEyhpVQBN0n3eg4OxbWv7VOuA77R5fYTatqULPsOxj9OGhhCaqeKRv/aFGfH80vVaHxjJrr8l5w4eD2CmSnetuUdFgpYlgpY1gpiASaUbW6ESOf5pQ1eLHv+bz4z/z1d8O9xYr642Nxmte14FCDNcZzfVOQQliRHh86z6t/h/lRVBRnD38dC8NKGe+xpOn/+Tt22sZFZXrKiTbnbUaVoqsfOmD/hX14vHtWbaXpxrAkGY81/Vb/D3xg7O4mfUU92t6sQd5kixWDEWhnOuA+6kX3FG7tpt2qhqHFmLOfatB4tpoShiXF+KxqXy1qmm55/OfzDjS8GLV0PzLW2NB4MqQfoN/THXgZljV21NfZYFnfmPQDutMu3TT8LCFXLKeMYaUiczFKy0tRWqKPZRYULjJNvL/qv4D2Nu+EZwgjl4Kjy/Ljxhkvuq7eQKRfQ+fhqNcFD+HYyD0RfW0wrBSk51jh3N+Odo8+jrbB8eQkCwBTNScbhT+Muuha8ChKFs9Rk2l2rFb/xmB8c0hy7PSpF1IiXBWUEgnB96dD6Er2edW0dCx+ohrWIpN+ttPgPdKOYDgdefq2CmNbLMbl5gk3vBfV+W1BEarWxfoJ4jHaHgtWNEQ/NzIFa9r4OFOSGNZdRttvQ1VriquBlW/D/1qZmtBkGBaRAN5jEQlgWEQCGBaRAIZFJIBhEQlgWEQCGBaRAIZFJIBhEQlgWEQCGBaRAIZFJIBhEQlgWEQCGBaRAIZFJIBhEQlgWEQCGBaRAIZFJIBhEQlgWEQCGBaRAIZFJIBhEQlgWEQCGBaRAIZFJIBhEQlgWEQCGBaRAIZFJIBhEQlgWEQCGBaRAIZFJIBhEQlgWEQCGBaRAIZFJIBhEQlgWEQCGBbRtAP+DwkXMIqVp8DPAAAAAElFTkSuQmCC" alt="구독자 +2.1만 인증 스크린샷">
+      </div>
+      <div class="proof-card">
+        <span class="proof-label">수익 인증</span>
+        <img class="proof-img" src="data:image/png;base64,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" alt="예상 수익 11,289,365원 인증 스크린샷">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="curriculum">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="kicker">커리큘럼</span>
+      <h2>영상 한 편이 만들어지는<br>순서 그대로 배웁니다.</h2>
+      <p>기획 → 대본 → 편집까지, 실제 제작 흐름을 3개 카테고리로 나눴습니다. 탭을 눌러 원하는 강의만 골라보세요.</p>
+    </div>
+
+    <div class="cat-tabs reveal">
+      <button type="button" class="cat-tab active" data-filter="all">ALL</button>
+      <button type="button" class="cat-tab" data-filter="cat1">채널 성장 전략</button>
+      <button type="button" class="cat-tab" data-filter="cat2">기획 &amp; 대본 작성법</button>
+      <button type="button" class="cat-tab" data-filter="cat3">영상 편집 기술</button>
+    </div>
+
+    <div class="lesson-grid reveal">
+      <div class="lesson-card" data-cat="cat1">
+        <div class="lc-top"><span class="lc-num">01강</span><span class="lc-cat">채널 성장 전략</span></div>
+        <div class="lc-icon">▶</div>
+        <h4>채널 컨셉</h4>
+        <p>첫 영상 전에 정해야 할 채널 컨셉과 타겟 시청자</p>
+      </div>
+      <div class="lesson-card" data-cat="cat1">
+        <div class="lc-top"><span class="lc-num">02강</span><span class="lc-cat">채널 성장 전략</span></div>
+        <div class="lc-icon">▶</div>
+        <h4>알고리즘</h4>
+        <p>유튜브 알고리즘이 실제로 보는 지표 3가지</p>
+      </div>
+      <div class="lesson-card" data-cat="cat1">
+        <div class="lc-top"><span class="lc-num">03강</span><span class="lc-cat">채널 성장 전략</span></div>
+        <div class="lc-icon">▶</div>
+        <h4>업로드 전략</h4>
+        <p>영상 20개 안에 승부 보는 업로드 전략</p>
+      </div>
+      <div class="lesson-card" data-cat="cat1">
+        <div class="lc-top"><span class="lc-num">04강</span><span class="lc-cat">채널 성장 전략</span></div>
+        <div class="lc-icon">▶</div>
+        <h4>썸네일 공식</h4>
+        <p>클릭을 부르는 썸네일·제목 공식</p>
+      </div>
+      <div class="lesson-card" data-cat="cat1">
+        <div class="lc-top"><span class="lc-num">05강</span><span class="lc-cat">채널 성장 전략</span></div>
+        <div class="lc-icon">▶</div>
+        <h4>커뮤니티 활용</h4>
+        <p>초반 성장을 만드는 커뮤니티·댓글 활용법</p>
+      </div>
+
+      <div class="lesson-card" data-cat="cat2">
+        <div class="lc-top"><span class="lc-num">06강</span><span class="lc-cat">기획 &amp; 대본</span></div>
+        <div class="lc-icon">▶</div>
+        <h4>후킹 공식</h4>
+        <p>3초 안에 이탈을 막는 후킹 공식</p>
+      </div>
+      <div class="lesson-card" data-cat="cat2">
+        <div class="lc-top"><span class="lc-num">07강</span><span class="lc-cat">기획 &amp; 대본</span></div>
+        <div class="lc-icon">▶</div>
+        <h4>스토리 구조</h4>
+        <p>시청 지속시간을 늘리는 스토리 구조</p>
+      </div>
+      <div class="lesson-card" data-cat="cat2">
+        <div class="lc-top"><span class="lc-num">08강</span><span class="lc-cat">기획 &amp; 대본</span></div>
+        <div class="lc-icon">▶</div>
+        <h4>대본 vs 애드리브</h4>
+        <p>완벽한 대본과 자연스러운 애드리브, 언제 뭘 쓸까</p>
+      </div>
+      <div class="lesson-card" data-cat="cat2">
+        <div class="lc-top"><span class="lc-num">09강</span><span class="lc-cat">기획 &amp; 대본</span></div>
+        <div class="lc-icon">▶</div>
+        <h4>구성법</h4>
+        <p>정보와 재미를 함께 잡는 구성법</p>
+      </div>
+      <div class="lesson-card" data-cat="cat2">
+        <div class="lc-top"><span class="lc-num">10강</span><span class="lc-cat">기획 &amp; 대본</span></div>
+        <div class="lc-icon">▶</div>
+        <h4>엔딩 설계</h4>
+        <p>다음 영상으로 이어지는 엔딩 설계</p>
+      </div>
+
+      <div class="lesson-card" data-cat="cat3">
+        <div class="lc-top"><span class="lc-num">11강</span><span class="lc-cat">영상 편집</span></div>
+        <div class="lc-icon">▶</div>
+        <h4>편집 리듬</h4>
+        <p>언제 컷을 쳐야 하는가</p>
+      </div>
+      <div class="lesson-card" data-cat="cat3">
+        <div class="lc-top"><span class="lc-num">12강</span><span class="lc-cat">영상 편집</span></div>
+        <div class="lc-icon">▶</div>
+        <h4>자막·효과음</h4>
+        <p>과하지 않게 쓰는 법</p>
+      </div>
+      <div class="lesson-card" data-cat="cat3">
+        <div class="lc-top"><span class="lc-num">13강</span><span class="lc-cat">영상 편집</span></div>
+        <div class="lc-icon">▶</div>
+        <h4>색보정</h4>
+        <p>기본 색보정만으로 퀄리티 올리기</p>
+      </div>
+      <div class="lesson-card" data-cat="cat3">
+        <div class="lc-top"><span class="lc-num">14강</span><span class="lc-cat">영상 편집</span></div>
+        <div class="lc-icon">▶</div>
+        <h4>무료 툴 활용</h4>
+        <p>무료 툴로 유료 퀄리티 내는 방법</p>
+      </div>
+      <div class="lesson-card" data-cat="cat3">
+        <div class="lc-top"><span class="lc-num">15강</span><span class="lc-cat">영상 편집</span></div>
+        <div class="lc-icon">▶</div>
+        <h4>썸네일 제작</h4>
+        <p>클릭까지 이어지는 디자인 실전</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="kicker">이런 분께 추천해요</span>
+      <h2>이런 분들을 위해 만들었어요.</h2>
+    </div>
+    <div class="who-grid reveal">
+      <div class="who-card">
+        <h4>채널은 있지만 갈피를 못 잡고 계신 분</h4>
+        <p>어디서부터 고쳐야 할지 기준을 잡을 수 있도록 실제 순서와 방법을 담았습니다.</p>
+      </div>
+      <div class="who-card">
+        <h4>이제 막 시작하려는 분</h4>
+        <p>장비도 경험도 없이 시작해도 괜찮습니다.</p>
+      </div>
+      <div class="who-card">
+        <h4>편집을 독학하고 싶은 분</h4>
+        <p>무료 프로그램만으로 퀄리티를 끌어올리는 법을 배웁니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <div class="section-head reveal" style="text-align:center; max-width:100%;">
+      <span class="kicker">구매하기</span>
+      <h2>할인 이벤트는<br>판매량에 따라 불시에 종료될 수 있습니다.</h2>
+    </div>
+    <div class="pricing-card reveal">
+      <span class="price-tag">유그로 클래스 · 전 강의 패키지</span>
+      <div class="price-original">299,000원</div>
+      <div class="price-row">
+        <span class="price-discount">67%</span>
+        <div class="price-amount">100,000<span>원 · 평생 소장</span></div>
+      </div>
+      <p class="price-sub">15개 강의 전체 · 채널 성장, 대본, 편집까지 한 번에</p>
+      <ul class="price-list">
+        <li>영상 20개 실제 데이터 기반 커리큘럼 15강</li>
+        <li>기획서·대본 템플릿 원본 제공</li>
+        <li>수강 기간 제한 없이 평생 소장</li>
+        <li>구매 후 업데이트되는 강의 무료 반영</li>
+      </ul>
+      <button type="button" class="price-cta" id="openModalBtn">구매하기</button>
+      <p style="text-align:center; font-size:12.5px; color:var(--text-faint); margin-top:14px;">무통장입금 방식 · 입금 확인 후 수동으로 강의 접속 링크를 보내드립니다</p>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="kicker">자주 묻는 질문</span>
+      <h2>FAQ</h2>
+    </div>
+    <div class="reveal">
+      <div class="faq-item open">
+        <div class="faq-q"><h4>편집을 한 번도 안 해봤는데 따라갈 수 있나요?</h4><span class="plus">+</span></div>
+        <div class="faq-a"><p>네. 편집 파트는 프로그램 설치부터 시작해서, 무료 툴 기준으로 하나씩 따라오면 되도록 구성했습니다.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><h4>수강 기간에 제한이 있나요?</h4><span class="plus">+</span></div>
+        <div class="faq-a"><p>제한 없습니다. 한 번 구매하면 평생 다시 볼 수 있어요.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><h4>결제 후 환불이 가능한가요?</h4><span class="plus">+</span></div>
+        <div class="faq-a"><p>메일(yugro6974@gmail.com)로 문의해주세요.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="final-cta reveal">
+  <h2>다음 20개는,<br>당신의 채널일 수 있어요.</h2>
+  <p>지금 시작하면 오늘이 당신의 영상 1편이 됩니다.</p>
+  <a class="btn-primary" href="#pricing">유그로 클래스 시작하기</a>
+</div>
+
+<footer>
+  <div class="footer-nav">
+    <div class="footer-logo">유그로 클래스</div>
+    <div class="footer-links">
+      <a href="https://www.youtube.com/@%EC%9C%A0%EA%B7%B8%EB%A1%9C" target="_blank" rel="noopener">Youtube 채널 ↗</a>
+      <a href="#curriculum">강의 목록</a>
+      <a href="#faq">자주 묻는 질문</a>
+      <a href="#pricing">구매하기</a>
+    </div>
+  </div>
+  <div class="footer-meta">
+    © 2026 유그로 클래스. 모든 강의 콘텐츠의 저작권은 유그로에 있습니다.<br>
+    운영자: 유그로 | 문의: yugro6974@gmail.com | 사업자 정보는 등록 후 이 자리에 표기하세요.
+  </div>
+</footer>
+
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <button class="modal-close" id="modalClose" aria-label="닫기">✕</button>
+
+    <div id="modalStep1">
+      <span class="kicker">무통장입금 신청</span>
+      <h3>아래 계좌로 입금해주세요</h3>
+      <div class="account-box">
+        <div class="account-row"><span>은행</span><b>토스뱅크 (가상계좌)</b></div>
+        <div class="account-row"><span>계좌번호</span><b id="accNum">1908-8503-3697</b><button type="button" class="copy-btn" id="copyBtn">복사</button></div>
+        <div class="account-row"><span>입금 금액</span><b>100,000원</b></div>
+      </div>
+      <p class="modal-note">입금 후 아래 정보를 입력하고 <b>입금 완료 알리기</b>를 누르면, 확인 이메일 작성 화면이 열립니다. 보내기까지 눌러주셔야 접수돼요. 입금 확인 후 24시간 이내로 입력하신 이메일로 강의 페이지 접속 링크를 보내드립니다.</p>
+      <form id="depositForm">
+        <input type="text" id="depositorName" placeholder="입금자명" required>
+        <input type="email" id="depositorEmail" placeholder="연락받을 이메일" required>
+        <button type="submit" class="modal-submit">입금 완료 알리기</button>
+      </form>
+    </div>
+
+    <div class="modal-success" id="modalStep2">
+      <div class="check">✓</div>
+      <h3 style="text-align:center; font-size:19px; margin-bottom:10px;">이메일 앱이 열리지 않았나요?</h3>
+      <p>아래 내용을 복사해서 <b>yugro6974@gmail.com</b>으로 직접 보내주셔도 돼요. 카카오톡 문의도 가능합니다.</p>
+      <div class="account-box" style="margin-top:16px; text-align:left;">
+        <pre id="requestText" style="white-space:pre-wrap; font-family:'Space Grotesk',sans-serif; font-size:13px; color:var(--text); line-height:1.7; margin:0;"></pre>
+      </div>
+      <button type="button" class="copy-btn" id="copyRequestBtn" style="width:100%; margin:14px 0 0; padding:11px; font-size:13.5px;">전체 내용 복사하기</button>
+    </div>
+  </div>
+</div>
+
+<div class="sticky-bar">
+  <span class="sticky-time mono">0:00</span>
+  <div class="sticky-track"><div class="sticky-fill" id="stickyFill"></div></div>
+  <a class="sticky-cta" href="#pricing">바로 시작하기</a>
+</div>
+
+<script>
+  window.addEventListener('load', () => {
+    requestAnimationFrame(() => {
+      document.getElementById('vsFill').style.width = '62%';
+      document.getElementById('vsHead').style.left = '62%';
+      document.getElementById('stickyFill').style.width = '62%';
+    });
+  });
+
+  // purchase modal
+  const overlay = document.getElementById('modalOverlay');
+  const openBtn = document.getElementById('openModalBtn');
+  const closeBtn = document.getElementById('modalClose');
+  const step1 = document.getElementById('modalStep1');
+  const step2 = document.getElementById('modalStep2');
+  const copyBtn = document.getElementById('copyBtn');
+  const accNum = document.getElementById('accNum').textContent;
+  const depositForm = document.getElementById('depositForm');
+
+  function openModal(){
+    overlay.classList.add('open');
+    step1.style.display = 'block';
+    step2.classList.remove('show');
+  }
+  function closeModal(){ overlay.classList.remove('open'); }
+
+  openBtn.addEventListener('click', openModal);
+  closeBtn.addEventListener('click', closeModal);
+  overlay.addEventListener('click', (e) => { if(e.target === overlay) closeModal(); });
+  document.addEventListener('keydown', (e) => { if(e.key === 'Escape') closeModal(); });
+
+  copyBtn.addEventListener('click', async () => {
+    try{
+      await navigator.clipboard.writeText(accNum.replace(/-/g,''));
+      copyBtn.textContent = '복사됨';
+      copyBtn.classList.add('copied');
+      setTimeout(() => { copyBtn.textContent = '복사'; copyBtn.classList.remove('copied'); }, 1500);
+    }catch(err){
+      copyBtn.textContent = '복사 실패';
+    }
+  });
+
+  depositForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('depositorName').value.trim();
+    const email = document.getElementById('depositorEmail').value.trim();
+    const subject = `[유그로 클래스] 입금 확인 요청 - ${name}`;
+    const bodyText = `입금자명: ${name}\n연락받을 이메일: ${email}\n입금 계좌: 토스뱅크 ${accNum}\n입금 금액: 100,000원\n\n입금을 완료했습니다. 확인 후 강의 접속 링크를 보내주세요.`;
+
+    document.getElementById('requestText').textContent = `받는 사람: yugro6974@gmail.com\n제목: ${subject}\n\n${bodyText}`;
+
+    window.location.href = `mailto:yugro6974@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyText)}`;
+
+    step1.style.display = 'none';
+    step2.classList.add('show');
+  });
+
+  document.getElementById('copyRequestBtn').addEventListener('click', async () => {
+    const btn = document.getElementById('copyRequestBtn');
+    try{
+      await navigator.clipboard.writeText(document.getElementById('requestText').textContent);
+      btn.textContent = '복사됨 ✓';
+      btn.classList.add('copied');
+      setTimeout(() => { btn.textContent = '전체 내용 복사하기'; btn.classList.remove('copied'); }, 1500);
+    }catch(err){
+      btn.textContent = '복사 실패 — 직접 선택해서 복사해주세요';
+    }
+  });
+
+  document.querySelectorAll('.faq-q').forEach(q => {
+    q.addEventListener('click', () => q.parentElement.classList.toggle('open'));
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); } });
+  }, {threshold:0.12});
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  document.querySelectorAll('.cat-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.cat-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      const filter = tab.dataset.filter;
+      document.querySelectorAll('.lesson-card').forEach(card => {
+        card.classList.toggle('hide', filter !== 'all' && card.dataset.cat !== filter);
+      });
+    });
+  });
+</script>
+
+</body>
+</html>
